@@ -1,0 +1,1734 @@
+
+
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ==================================================
+% 1. PAQUETES
+% ==================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+
+% Buscar automáticamente las imágenes en estas carpetas:
+% 1) REDUCCION_DIMENSIONES/diapositivas/
+% 2) REDUCCION_DIMENSIONES/resultados/diapositivas/
+\graphicspath{{diapositivas/}{resultados/diapositivas/}}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{mathtools}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{csquotes}
+\usepackage{url}
+
+% ==================================================
+% 2. CONFIGURACIÓN DE PÁGINA
+% ==================================================
+
+\geometry{
+    left=3cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{4pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=blue,
+    urlcolor=blue,
+    pdftitle={Reducción de Dimensiones basada en Estructura de Datos},
+    pdfauthor={Sergio Fernando Mamani Ramos}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Reducción de Dimensiones}
+\fancyhead[R]{Estructura de Datos Avanzadas}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    justification=centering
+}
+
+% ==================================================
+% 3. COLORES Y CÓDIGO
+% ==================================================
+
+\definecolor{azul}{RGB}{20,55,95}
+\definecolor{gris}{RGB}{245,245,245}
+\definecolor{verde}{RGB}{20,110,80}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{gris},
+    frame=single,
+    breaklines=true,
+    numbers=left,
+    numberstyle=\tiny,
+    captionpos=b
+}
+
+% ==================================================
+% 4. COMANDO PARA INSERTAR IMÁGENES
+% ==================================================
+
+% Si una imagen no existe, se muestra un recuadro
+% para que el documento pueda compilar igualmente.
+
+\newcommand{\imagen}[4][0.85]{
+\begin{figure}[H]
+    \centering
+    % LaTeX busca el archivo por su nombre en las carpetas
+    % declaradas mediante \graphicspath.
+    \IfFileExists{#2}{
+        \includegraphics[width=#1\textwidth,keepaspectratio]{#2}
+    }{
+        \IfFileExists{diapositivas/#2}{
+            \includegraphics[width=#1\textwidth,keepaspectratio]{diapositivas/#2}
+        }{
+            \IfFileExists{resultados/diapositivas/#2}{
+                \includegraphics[width=#1\textwidth,keepaspectratio]{resultados/diapositivas/#2}
+            }{
+                \fbox{
+                    \parbox[c][4cm][c]{0.8\textwidth}{
+                        \centering
+                        Imagen no encontrada:\\
+                        \texttt{#2}\\[0.3cm]
+                        Verifique la carpeta diapositivas.
+                    }
+                }
+            }
+        }
+    }
+    \caption{#3}
+    \label{#4}
+\end{figure}
+}
+
+% ==================================================
+% 5. DATOS DEL DOCUMENTO
+% ==================================================
+
+\newcommand{\universidad}{
+Universidad Nacional del Altiplano
+}
+
+\newcommand{\escuela}{
+Escuela Profesional de Ingeniería de Sistemas
+}
+
+\newcommand{\curso}{
+Estructura de Datos Avanzadas
+}
+
+\newcommand{\proyecto}{
+Reducción de Dimensiones basada en Estructura de Datos
+}
+
+\newcommand{\autor}{
+Sergio Fernando Mamani Ramos
+}
+
+\begin{document}
+
+% ==================================================
+% PORTADA
+% ==================================================
+
+\begin{titlepage}
+\begin{center}
+
+\vspace*{0.5cm}
+
+{\Large\textbf{\universidad}}\\[0.3cm]
+
+{\large\escuela}\\[0.8cm]
+
+% Si tienes el escudo, guarda el archivo como logo.png
+\IfFileExists{logo.png}{
+    \includegraphics[width=3cm]{logo.png}
+}{}
+
+\vspace{0.7cm}
+
+{\Large\textbf{INFORME TÉCNICO}}\\[0.5cm]
+
+{\color{azul}\rule{\textwidth}{1.2pt}}\\[0.4cm]
+
+{\LARGE\bfseries\proyecto}\\[0.4cm]
+
+{\color{azul}\rule{\textwidth}{1.2pt}}\\[1cm]
+
+\begin{flushleft}
+\textbf{Curso:} \curso\\[0.3cm]
+
+\textbf{Estudiante:} \autor\\[0.3cm]
+
+\textbf{Docente:} JUAREZ RUELAS JOSE LUIS \\[0.3cm]
+
+\textbf{Codigo:} 220319
+\end{flushleft}
+
+\vfill
+
+{\large Puno -- Perú}\\[0.3cm]
+{\large 2026}
+
+\end{center}
+\end{titlepage}
+
+% ==================================================
+% ÍNDICES
+% ==================================================
+
+\pagenumbering{roman}
+
+\tableofcontents
+% \listoffigures % Desactivado temporalmente para evitar leer output.lof dañado
+\listoftables
+
+\clearpage
+\pagenumbering{arabic}
+
+% ==================================================
+% RESUMEN
+% ==================================================
+
+\chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen}
+
+El presente proyecto desarrolla un procedimiento de reducción de dimensiones basado en teoría de la información y estructuras de datos avanzadas, aplicado al conjunto de datos Online News Popularity. El propósito principal consiste en identificar variables predictoras relevantes mediante el análisis de dependencias estadísticas y su representación como estructuras de grafos ponderados. El conjunto de datos utilizado contiene 39\,644 registros y 58 variables predictoras, considerando como variable objetivo el número de veces que un artículo fue compartido (\textit{shares}). La metodología comprende seis fases: preparación y partición de los datos en escenarios de alta y baja popularidad, cálculo de matrices de Información Mutua Normalizada (IMN), construcción de grafos ponderados, extracción de Árboles de Expansión Mínima mediante los algoritmos de Prim y Kruskal, análisis de sensibilidad y selección de variables, y validación mediante un modelo de regresión basado en árboles de decisión. Adicionalmente, se incorpora la divergencia de Jensen--Shannon para comparar los perfiles de dependencia entre los escenarios extremos. Finalmente, se presenta una selección preliminar de once variables y los resultados iniciales del modelo Decision Tree Regressor. Los resultados muestran que la combinación de medidas informativas y topológicas permite construir un criterio de selección estructural. Sin embargo, la capacidad predictiva observada en los experimentos preliminares es limitada, por lo que se requiere una validación final sin fuga de información.
+
+\noindent
+\textbf{Palabras clave:} reducción de dimensiones, información mutua normalizada, Jensen--Shannon, grafos ponderados, árbol de expansión mínima, árbol de decisión.
+
+% ==================================================
+% ABSTRACT
+% ==================================================
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+This project develops a dimensionality reduction procedure based on information theory and advanced data structures, applied to the Online News Popularity dataset. Its main purpose is to identify relevant predictor variables by analyzing statistical dependencies and representing them as weighted graph structures. The dataset contains 39,644 records and 58 predictor variables, with the number of times an article was shared (shares) as the numerical target variable. The methodology comprises six phases: data preparation and partitioning into high- and low-popularity scenarios; calculation of Normalized Mutual Information (NMI) matrices; construction of weighted graphs; extraction of Minimum Spanning Trees using Prim's and Kruskal's algorithms; sensitivity analysis and variable selection; and validation using a Decision Tree regression model. In addition, Jensen--Shannon divergence is used to compare dependency profiles between the extreme scenarios. The preliminary analysis identifies eleven relevant predictor variables through an integrated informational and topological ranking. However, the initial regression results show limited predictive performance, indicating the need for a final validation procedure without information leakage.
+
+\noindent
+\textbf{Keywords:} dimensionality reduction, normalized mutual information, Jensen--Shannon divergence, weighted graphs, minimum spanning tree, decision tree.
+
+% ==================================================
+% CAPÍTULO 1: INTRODUCCIÓN
+% ==================================================
+
+\chapter{Introducción}
+
+\section{Planteamiento del problema}
+
+El crecimiento de los conjuntos de datos ha incrementado
+la necesidad de desarrollar técnicas que permitan analizar
+grandes cantidades de variables de manera eficiente.
+
+Cuando un conjunto de datos presenta una elevada
+dimensionalidad, el análisis puede volverse complejo
+debido a la presencia de variables redundantes,
+dependencias estadísticas y relaciones difíciles
+de interpretar.
+
+La reducción de dimensiones busca identificar un
+subconjunto de características que conserve información
+relevante del problema original.
+
+En este proyecto se aborda esta necesidad mediante
+la combinación de teoría de la información y estructuras
+de datos avanzadas.
+
+Se utiliza la Información Mutua Normalizada para
+cuantificar dependencias entre variables y se representan
+dichas relaciones mediante grafos ponderados.
+
+Posteriormente, se extraen Árboles de Expansión Mínima
+para estudiar la estructura de las relaciones y analizar
+la sensibilidad de las variables frente a diferentes
+escenarios de popularidad.
+
+\section{Justificación}
+
+La aplicación de grafos y árboles de expansión mínima
+permite representar relaciones complejas entre variables
+mediante estructuras matemáticas y computacionales.
+
+El uso de información mutua permite detectar dependencias
+que no necesariamente son lineales.
+
+Asimismo, el análisis de los escenarios extremos de la
+variable objetivo permite estudiar si las relaciones
+entre las variables cambian cuando se consideran artículos
+de mayor o menor popularidad.
+
+La selección de variables resultante se utiliza
+posteriormente en un modelo de aprendizaje automático.
+
+\section{Objetivo general}
+
+Desarrollar un procedimiento de reducción de dimensiones
+basado en Información Mutua Normalizada, grafos ponderados
+y Árboles de Expansión Mínima, con la finalidad de
+identificar variables relevantes para la predicción
+del número de compartidos de artículos digitales.
+
+\section{Objetivos específicos}
+
+\begin{enumerate}
+    \item Preparar el conjunto de datos y generar
+    particiones de acuerdo con los extremos de la
+    variable objetivo.
+
+    \item Calcular matrices de Información Mutua
+    Normalizada para cada escenario.
+
+    \item Transformar las matrices de dependencia
+    en grafos ponderados.
+
+    \item Aplicar los algoritmos de Prim y Kruskal
+    para obtener los Árboles de Expansión Mínima.
+
+    \item Analizar la sensibilidad estructural y
+    seleccionar al menos once variables relevantes.
+
+    \item Entrenar y evaluar un modelo Decision Tree
+    Regressor utilizando las variables seleccionadas.
+\end{enumerate}
+
+\section{Alcance}
+
+El estudio utiliza el conjunto de datos
+Online News Popularity y se concentra en la
+identificación de dependencias entre variables
+predictoras.
+
+La variable objetivo es \textit{shares}, que representa
+la cantidad de veces que un artículo fue compartido.
+
+El proyecto desarrolla seis fases metodológicas y
+finaliza con una evaluación de regresión.
+
+% ==================================================
+% CAPÍTULO 2: MARCO TEÓRICO
+% ==================================================
+
+\chapter{Fundamentos teóricos}
+
+\section{Reducción de dimensiones}
+
+La reducción de dimensiones consiste en disminuir
+la cantidad de variables utilizadas para representar
+un conjunto de datos, procurando conservar la
+información relevante para el análisis.
+
+En este trabajo se emplea un enfoque de selección
+de características, en el cual se identifican
+variables existentes en lugar de construir
+nuevas características artificiales.
+
+\section{Entropía}
+
+La entropía representa la incertidumbre asociada
+a una variable aleatoria discreta.
+
+Se define como:
+
+\begin{equation}
+H(X)=-\sum_{x\in X}p(x)\log p(x)
+\end{equation}
+
+Donde:
+
+\begin{itemize}
+    \item $X$ representa una variable aleatoria.
+    \item $p(x)$ representa la probabilidad de cada estado.
+    \item $H(X)$ representa la incertidumbre de la variable.
+\end{itemize}
+
+\section{Información mutua}
+
+La información mutua mide la cantidad de información
+que una variable proporciona acerca de otra.
+
+Su expresión matemática es:
+
+\begin{equation}
+I(X;Y)=
+\sum_{x,y}p(x,y)
+\log\left(
+\frac{p(x,y)}{p(x)p(y)}
+\right)
+\end{equation}
+
+Un valor elevado indica una mayor dependencia
+estadística entre las variables.
+
+\section{Información Mutua Normalizada}
+
+Para facilitar la comparación entre pares de variables,
+se utiliza una versión normalizada de la información
+mutua:
+
+\begin{equation}
+IMN(X,Y)=
+\frac{2I(X;Y)}{H(X)+H(Y)}
+\end{equation}
+
+En esta implementación, la normalización permite
+expresar la dependencia en una escala comparable.
+
+\section{Grafos ponderados}
+
+Un grafo ponderado se representa mediante:
+
+\begin{equation}
+G=(V,E,W)
+\end{equation}
+
+Donde:
+
+\begin{itemize}
+    \item $V$: conjunto de nodos.
+    \item $E$: conjunto de aristas.
+    \item $W$: función de pesos de las aristas.
+\end{itemize}
+
+En el proyecto, cada nodo representa una variable
+predictora y cada arista representa la relación
+entre dos variables.
+
+\section{Distancia derivada de la IMN}
+
+La matriz de información mutua se transforma
+en una matriz de distancias utilizando:
+
+\begin{equation}
+d(X,Y)=1-IMN(X,Y)
+\end{equation}
+
+De esta manera, una dependencia informativa
+más elevada produce una distancia menor.
+
+\section{Árbol de Expansión Mínima}
+
+Un Árbol de Expansión Mínima (MST) es una estructura
+que conecta todos los nodos de un grafo conectado,
+sin formar ciclos y minimizando el peso total
+de sus aristas.
+
+Se expresa como:
+
+\begin{equation}
+MST(G)=
+\arg\min_{T}
+\sum_{e\in T}w(e)
+\end{equation}
+
+Los algoritmos utilizados son Prim y Kruskal.
+
+\section{Divergencia de Jensen--Shannon}
+
+La divergencia de Jensen--Shannon permite comparar
+dos distribuciones de probabilidad.
+
+Se define mediante:
+
+\begin{equation}
+JS(P,Q)=
+\frac{1}{2}KL(P\|M)+
+\frac{1}{2}KL(Q\|M)
+\end{equation}
+
+Donde:
+
+\begin{equation}
+M=\frac{P+Q}{2}
+\end{equation}
+
+y $KL$ representa la divergencia de Kullback--Leibler.
+
+En este trabajo se utiliza para comparar los perfiles
+de dependencia de cada variable entre los escenarios
+de mayor y menor popularidad.
+
+La implementación computacional debe distinguir entre
+la distancia de Jensen--Shannon y su divergencia.
+La función \texttt{scipy.spatial.distance.jensenshannon}
+retorna la raíz cuadrada de la divergencia. Por tanto,
+si se desea reportar la divergencia definida en esta
+sección, el resultado de la función debe elevarse al
+cuadrado:
+
+\begin{equation}
+ d_{JS}(P,Q)=\sqrt{JS(P,Q)},
+ \qquad JS(P,Q)=d_{JS}(P,Q)^2.
+\end{equation}
+
+Cuando se utiliza el logaritmo en base 2, la divergencia
+se encuentra entre 0 y 1 para dos distribuciones de
+probabilidad. Un valor igual a cero indica perfiles
+idénticos; un valor mayor indica una diferencia más
+marcada. La distancia también se encuentra entre 0 y 1,
+pero no debe confundirse numéricamente con la divergencia.
+
+En este proyecto no se comparan directamente los
+valores originales de las variables ni se mide
+la capacidad predictiva respecto de \textit{shares}.
+Se comparan perfiles normalizados de dependencia
+obtenidos de las filas de las matrices IMN.
+Por ello, Jensen--Shannon aporta información sobre
+el cambio en la distribución de las relaciones
+de cada variable entre escenarios.
+
+% ==================================================
+% CAPÍTULO 3: METODOLOGÍA
+% ==================================================
+
+\chapter{Metodología}
+
+\section{Enfoque de investigación}
+
+El proyecto sigue un enfoque cuantitativo y
+computacional, basado en el análisis estadístico
+de variables, la construcción de estructuras
+de grafos y la evaluación de modelos predictivos.
+
+El procedimiento se divide en seis fases.
+
+\section{Herramientas utilizadas}
+
+\begin{table}[H]
+\centering
+\caption{Herramientas y tecnologías utilizadas}
+\begin{tabular}{ll}
+\toprule
+\textbf{Herramienta} & \textbf{Utilización}\\
+\midrule
+Python & Desarrollo del procesamiento\\
+Pandas & Manipulación de datos\\
+NumPy & Operaciones numéricas\\
+Scikit-learn & Aprendizaje automático\\
+NetworkX & Construcción de grafos y MST\\
+SciPy & Cálculos estadísticos\\
+Matplotlib & Visualización de resultados\\
+Seaborn & Gráficos estadísticos\\
+Visual Studio Code & Entorno de desarrollo\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Descripción del conjunto de datos}
+
+Se utilizó el conjunto de datos
+\textit{Online News Popularity}, que contiene
+información estadística relacionada con artículos
+publicados en medios digitales.
+
+La variable objetivo es \textit{shares}.
+
+Después de excluir las columnas que no se utilizan
+como predictores, se trabajó con 58 variables
+predictoras.
+
+\begin{table}[H]
+\centering
+\caption{Características generales del dataset}
+\begin{tabular}{lc}
+\toprule
+\textbf{Característica} & \textbf{Resultado}\\
+\midrule
+Registros & 39\,644\\
+Columnas originales & 61\\
+Variables predictoras & 58\\
+Variable objetivo & shares\\
+Valores nulos & 0\\
+Filas duplicadas & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Fase 1: Preparación y partición de datos}
+
+En primer lugar, se realizó una revisión de la
+estructura del conjunto de datos, identificando
+el número de registros, las columnas, los tipos
+de datos, los valores nulos y los duplicados.
+
+Posteriormente, las observaciones fueron ordenadas
+en función de la variable objetivo \textit{shares},
+de mayor a menor.
+
+A partir de este ordenamiento se generaron cuatro
+subconjuntos:
+
+\begin{itemize}
+    \item B2C: 50\% superior de las observaciones.
+    \item W2C: 50\% inferior de las observaciones.
+    \item B4C: 25\% superior de las observaciones.
+    \item W4C: 25\% inferior de las observaciones.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Tamaño de los subconjuntos}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Subconjunto} & \textbf{Registros} & \textbf{Porcentaje}\\
+\midrule
+B2C & 19\,822 & 50\%\\
+W2C & 19\,822 & 50\%\\
+B4C & 9\,911 & 25\%\\
+W4C & 9\,911 & 25\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los valores empatados en los límites de corte
+se distribuyeron según el orden estable de las
+observaciones. Este criterio debe considerarse
+al interpretar los escenarios.
+
+\subsection{Ranking y niveles de presión}
+
+Los registros se ordenaron de forma descendente
+según la variable objetivo \textit{shares}. El primer
+registro del ranking corresponde al artículo con
+mayor cantidad de compartidos y el último al de
+menor cantidad. A partir del ordenamiento se
+construyeron los escenarios B2C, W2C, B4C y W4C.
+
+\begin{table}[H]
+\centering
+\caption{Estadísticas de los cuatro subconjuntos}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Grupo} & \textbf{Registros} & \textbf{\%} &
+\textbf{Mín.} & \textbf{Máx.} & \textbf{Media} &
+\textbf{Mediana} & \textbf{Desv.} \\
+\midrule
+B2C & 19\,822 & 50 & 1\,400 & 843\,300 & 5\,848.31 & 2\,800 & 16\,070.76\\
+W2C & 19\,822 & 50 & 1 & 1\,400 & 942.45 & 946 & 274.26\\
+B4C & 9\,911 & 25 & 2\,800 & 843\,300 & 9\,740.45 & 5\,200 & 22\,048.16\\
+W4C & 9\,911 & 25 & 1 & 946 & 718.14 & 752 & 172.35\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+B2C representa la mitad superior del ranking y
+W2C la mitad inferior. B4C corresponde al cuarto
+superior y W4C al cuarto inferior. Por construcción,
+B4C está contenido en B2C y W4C está contenido
+en W2C; por tanto, los cuatro escenarios no son
+grupos mutuamente excluyentes.
+
+La media de B4C es 9\,740.45 compartidos, mientras
+que la media de W4C es 718.14. Esta diferencia
+evidencia que los extremos seleccionados presentan
+niveles de popularidad distintos.
+
+En los puntos de corte existen valores empatados,
+por ejemplo 1\,400. La asignación exacta de las
+observaciones empatadas depende del criterio de
+ordenamiento estable y de la posición utilizada
+para efectuar la partición. Este criterio debe
+documentarse para reproducir los escenarios.
+
+\imagen{01_distribucion_shares.png}
+{Distribución de la variable objetivo shares.}
+{fig:shares}
+
+\imagen{02_distribucion_particiones.png}
+{Distribución de los cuatro escenarios de análisis.}
+{fig:particiones}
+
+\subsection{Discretización de variables}
+
+Antes de estimar la Información Mutua Normalizada,
+las variables numéricas continuas se transformaron
+en categorías mediante discretización por cuantiles.
+El propósito es representar los valores numéricos
+en intervalos y facilitar la estimación de las
+distribuciones de probabilidad conjuntas y marginales.
+
+Se consideró una discretización de hasta diez intervalos.
+Sin embargo, no siempre es posible obtener diez
+categorías distintas. Cuando una variable contiene
+muchos valores repetidos, algunos cuantiles pueden
+producir puntos de corte coincidentes. Una variable
+con una gran cantidad de ceros, por ejemplo, puede
+generar límites repetidos y menos intervalos efectivos.
+
+Por ello, la cantidad de intervalos efectivos debe
+depender de los valores distintos disponibles.
+Los puntos de corte duplicados deben tratarse
+explícitamente y se debe registrar el número final
+de categorías generado para cada variable. No se
+deben crear divisiones artificiales para forzar
+diez categorías cuando los datos no permiten
+distinguirlas.
+
+Las variables binarias codificadas como 0 y 1
+se conservaron como categorías, ya que no requieren
+discretización adicional. Una vez preparadas las
+variables, se calcularon las matrices IMN para
+los cuatro escenarios.
+
+\textbf{Nota de reproducibilidad:} el informe debe
+indicar el parámetro concreto utilizado en el código
+para tratar cuantiles repetidos (por ejemplo,
+\texttt{duplicates='drop'} en \texttt{pandas.qcut})
+y adjuntar una tabla con el número de categorías
+efectivas por variable. Esta explicación debe
+coincidir con la implementación ejecutada.
+
+\section{Fase 2: Cálculo de Información Mutua Normalizada}
+
+Para cada subconjunto se calcularon las relaciones
+de información mutua entre los pares de variables.
+
+Debido a que el cálculo se realiza sobre variables
+discretas, las variables continuas fueron
+discretizadas mediante intervalos cuantílicos,
+mientras que las variables binarias se conservaron
+como categorías.
+
+El resultado de esta fase consiste en cuatro
+matrices de dimensión:
+
+\begin{equation}
+58\times58
+\end{equation}
+
+Cada elemento de la matriz representa la
+dependencia informativa entre dos variables.
+
+\begin{table}[H]
+\centering
+\caption{Promedio de IMN fuera de la diagonal}
+\begin{tabular}{lc}
+\toprule
+\textbf{Escenario} & \textbf{Promedio IMN}\\
+\midrule
+B2C & 0.019851\\
+W2C & 0.019917\\
+B4C & 0.020796\\
+W4C & 0.020844\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\imagen{IMN_B2C_heatmap.png}
+{Matriz de Información Mutua Normalizada del escenario B2C.}
+{fig:imnb2c}
+
+\imagen{IMN_W2C_heatmap.png}
+{Matriz de Información Mutua Normalizada del escenario W2C.}
+{fig:imnw2c}
+
+\imagen{IMN_B4C_heatmap.png}
+{Matriz de Información Mutua Normalizada del escenario B4C.}
+{fig:imnb4c}
+
+\imagen{IMN_W4C_heatmap.png}
+{Matriz de Información Mutua Normalizada del escenario W4C.}
+{fig:imnw4c}
+
+\section{Fase 3: Construcción de grafos ponderados}
+
+Las matrices IMN fueron transformadas en grafos
+ponderados no dirigidos.
+
+Cada variable se representa mediante un nodo,
+mientras que cada par de variables se conecta
+mediante una arista.
+
+El peso de cada arista se calcula como:
+
+\begin{equation}
+w_{ij}=1-IMN(X_i,X_j)
+\end{equation}
+
+Con 58 nodos, el número de aristas posibles
+en un grafo completo no dirigido es:
+
+\begin{equation}
+|E|=\frac{n(n-1)}{2}
+\end{equation}
+
+\begin{equation}
+|E|=\frac{58(57)}{2}=1653
+\end{equation}
+
+Por tanto, cada escenario genera un grafo con
+58 nodos y 1653 aristas.
+
+\subsection{Visualización de las relaciones más fuertes}
+
+Aunque el grafo ponderado completo contiene 58 nodos
+y 1\,653 aristas, las figuras pueden mostrar únicamente
+el 5\% de las relaciones con mayor IMN para facilitar
+su lectura. Este filtrado produce una representación
+dispersa.
+
+Por ello, algunos nodos pueden aparecer sin conexiones.
+Un nodo aislado en esta visualización no significa que
+la variable carezca de relaciones en la matriz original;
+significa que ninguna de sus aristas superó el umbral
+seleccionado para mostrar las relaciones más fuertes.
+
+Debe distinguirse el grafo completo utilizado para
+construir el MST de la visualización filtrada del 5\%.
+El MST se calcula sobre el grafo ponderado completo,
+no sobre la figura dispersa. Si el grafo completo es
+conexo y sus pesos son válidos, el árbol conecta los
+58 nodos mediante 57 aristas.
+
+\imagen{Grafo_B2C.png}
+{Grafo ponderado correspondiente al escenario B2C.}
+{fig:grafoB2C}
+
+\imagen{Grafo_W2C.png}
+{Grafo ponderado correspondiente al escenario W2C.}
+{fig:grafoW2C}
+
+\imagen{Grafo_B4C.png}
+{Grafo ponderado correspondiente al escenario B4C.}
+{fig:grafoB4C}
+
+\imagen{Grafo_W4C.png}
+{Grafo ponderado correspondiente al escenario W4C.}
+{fig:grafoW4C}
+
+\section{Fase 4: Extracción del Árbol de Expansión Mínima}
+
+Para reducir la complejidad de los grafos completos
+se aplicaron los algoritmos de Prim y Kruskal.
+
+Ambos algoritmos permiten obtener un árbol que
+conecta todos los nodos sin ciclos y minimiza
+el peso total de las aristas seleccionadas.
+
+En un grafo conectado de 58 nodos, el MST contiene:
+
+\begin{equation}
+|E_{MST}|=|V|-1=58-1=57
+\end{equation}
+
+\subsection{Algoritmo de Prim}
+
+Prim inicia desde un nodo y expande progresivamente
+el árbol seleccionando la arista de menor peso
+que conecta un nodo incluido con otro que todavía
+no pertenece al árbol.
+
+\subsection{Algoritmo de Kruskal}
+
+Kruskal ordena las aristas por peso creciente
+y las incorpora siempre que no generen ciclos.
+El proceso finaliza cuando todos los nodos
+están conectados.
+
+\subsection{Comparación de resultados}
+
+En los cuatro escenarios analizados, los algoritmos
+de Prim y Kruskal produjeron los mismos conjuntos
+de 57 aristas.
+
+Por tanto, se obtuvo una coincidencia del 100\%
+entre las aristas de ambos algoritmos en cada
+escenario.
+
+Este resultado indica que ambos procedimientos
+identificaron la misma estructura mínima bajo
+los pesos utilizados.
+
+\imagen{MST_Prim_B2C.png}
+{Árbol de expansión mínima obtenido mediante Prim para B2C.}
+{fig:primb2c}
+
+\imagen{MST_Kruskal_B2C.png}
+{Árbol de expansión mínima obtenido mediante Kruskal para B2C.}
+{fig:kruskalb2c}
+
+\imagen{MST_Prim_W2C.png}
+{Árbol de expansión mínima obtenido mediante Prim para W2C.}
+{fig:primw2c}
+
+\imagen{MST_Kruskal_W2C.png}
+{Árbol de expansión mínima obtenido mediante Kruskal para W2C.}
+{fig:kruskalw2c}
+
+\imagen{MST_Prim_B4C.png}
+{Árbol de expansión mínima obtenido mediante Prim para B4C.}
+{fig:primb4c}
+
+\imagen{MST_Kruskal_B4C.png}
+{Árbol de expansión mínima obtenido mediante Kruskal para B4C.}
+{fig:kruskalb4c}
+
+\imagen{MST_Prim_W4C.png}
+{Árbol de expansión mínima obtenido mediante Prim para W4C.}
+{fig:primw4c}
+
+\imagen{MST_Kruskal_W4C.png}
+{Árbol de expansión mínima obtenido mediante Kruskal para W4C.}
+{fig:kruskalw4c}
+
+\section{Fase 5: Análisis de sensibilidad y selección de variables}
+
+Esta fase analiza las modificaciones de la estructura
+de los árboles de expansión mínima entre los escenarios
+de mayor y menor popularidad.
+
+Se utilizaron medidas topológicas como:
+
+\begin{itemize}
+    \item Grado: cantidad de conexiones de un nodo.
+    \item Betweenness: mide la participación de un nodo
+    en los caminos mínimos entre otros nodos.
+    \item Closeness: mide la cercanía de un nodo respecto
+    a los demás nodos de la estructura.
+\end{itemize}
+
+\subsection{Suma de información mutua}
+
+Para cada variable se calculó la suma de las
+dependencias con las demás variables:
+
+\begin{equation}
+S_i=\sum_{j\neq i}IMN(X_i,X_j)
+\end{equation}
+
+Posteriormente, se compararon las sumas entre
+los escenarios superiores e inferiores:
+
+\begin{equation}
+D_{50,i}=
+|S_i(B2C)-S_i(W2C)|
+\end{equation}
+
+\begin{equation}
+D_{25,i}=
+|S_i(B4C)-S_i(W4C)|
+\end{equation}
+
+La diferencia integrada se calculó como:
+
+\begin{equation}
+D_i=\frac{D_{50,i}+D_{25,i}}{2}
+\end{equation}
+
+
+La Tabla~\ref{tab:sensibilidad_extremos} presenta los
+resultados de sensibilidad para las once variables predictoras
+seleccionadas. Los valores $D_{50,i}$ y $D_{25,i}$ corresponden
+a las diferencias absolutas entre las sumas de IMN de cada par
+de escenarios, mientras que $D_i$ representa el promedio de ambas.
+
+\begin{table}[H]
+\centering
+\caption{Resultados de sensibilidad para las once variables predictoras seleccionadas}
+\label{tab:sensibilidad_extremos}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Variable} & \textbf{$S_i$(B2C)} & \textbf{$S_i$(W2C)} &
+\textbf{$D_{50,i}$} & \textbf{$D_{25,i}$} & \textbf{$D_i$} \\
+\midrule
+\texttt{world} & 1.025602 & 1.660245 & 0.634642 & 0.870350 & 0.752497 \\
+\texttt{global\_rate\_positive\_words} & 0.888764 & 0.863007 & 0.025757 & 0.082035 & 0.053896 \\
+\texttt{LDA\_02} & 2.037654 & 2.235355 & 0.197702 & 0.297609 & 0.247656 \\
+\texttt{bus} & 0.909918 & 1.047499 & 0.137581 & 0.237008 & 0.187295 \\
+\texttt{entertainment} & 0.650612 & 0.982319 & 0.331706 & 0.460061 & 0.395884 \\
+\texttt{socmed} & 0.501815 & 0.297700 & 0.204114 & 0.337057 & 0.270586 \\
+\texttt{tech} & 1.133549 & 1.006909 & 0.126640 & 0.176562 & 0.151600 \\
+\texttt{num\_imgs} & 0.710789 & 0.711843 & 0.001054 & 0.031351 & 0.016203 \\
+\texttt{LDA\_00} & 2.019958 & 2.149895 & 0.129936 & 0.161254 & 0.145596 \\
+\texttt{num\_hrefs} & 1.038137 & 0.875409 & 0.162727 & 0.257471 & 0.210100 \\
+\texttt{global\_subjectivity} & 0.828664 & 0.683336 & 0.145327 & 0.293836 & 0.219582 \\
+\bottomrule
+\end{tabular}
+\vspace{2mm}
+\begin{minipage}{0.98\textwidth}
+\footnotesize\textit{Nota:} Se muestran las once variables predictoras seleccionadas
+para el análisis posterior. Los nombres abreviados corresponden a las variables
+originales del conjunto de datos. Los valores se redondearon a seis decimales.
+\end{minipage}
+\end{table}
+
+Por ejemplo, para la variable
+\texttt{data\_channel\_is\_entertainment}, se obtuvo
+$D_{50,i}=|0.650612-0.982319|=0.331706$ y
+$D_{25,i}=|0.642668-1.102729|=0.460061$.
+Por tanto, su diferencia integrada es
+$D_i=(0.331706+0.460061)/2=0.395884$.
+Los resultados completos de las 58 variables se conservaron
+en el archivo CSV de ranking de sensibilidad.
+
+\subsection{Comparación mediante Jensen--Shannon}
+
+Para cada variable se construyeron perfiles de
+dependencia normalizados, excluyendo la diagonal
+de las matrices IMN.
+
+Se calculó la divergencia entre los perfiles
+correspondientes a B2C y W2C, así como entre
+B4C y W4C.
+
+La medida integrada se expresa como:
+
+\begin{equation}
+JS_i=\frac{JS_{50,i}+JS_{25,i}}{2}
+\end{equation}
+
+Una divergencia mayor representa una diferencia
+más marcada entre los perfiles de dependencia
+de los escenarios comparados.
+
+\subsection{Precisión de la implementación y resultados numéricos}
+
+En la implementación con Python se utilizó la función
+\texttt{jensenshannon()} de SciPy. Esta función devuelve
+la distancia de Jensen--Shannon, es decir, la raíz
+cuadrada de la divergencia. Para mantener correspondencia
+con la definición matemática presentada en este informe,
+los valores se convierten mediante:
+
+\begin{equation}
+JS_{50,i}=d_{JS}(P_{B2C,i},P_{W2C,i})^2,
+\qquad
+JS_{25,i}=d_{JS}(P_{B4C,i},P_{W4C,i})^2.
+\end{equation}
+
+A continuación, se muestra el promedio de ambas
+comparaciones. La tabla se obtuvo elevando al cuadrado
+los valores de distancia que estaban guardados en el
+archivo de ranking anterior; por ello, constituye la
+conversión matemática de esos resultados y no acredita
+por sí sola que el programa corregido haya sido ejecutado
+nuevamente. Antes de la entrega definitiva, se debe volver
+a ejecutar el script corregido y comprobar que el nuevo
+archivo CSV reproduce estos valores, salvo diferencias
+por redondeo.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Once variables con mayor divergencia Jensen--Shannon integrada}
+\label{tab:top11js}
+\begin{tabular}{clrrr}
+\toprule
+\textbf{Pos.} & \textbf{Variable} & \textbf{$JS_{50}$} & \textbf{$JS_{25}$} & \textbf{$JS_i$}\\
+\midrule
+1 & \texttt{data\_channel\_is\_socmed} & 0.056598 & 0.100928 & 0.078763\\
+2 & \texttt{data\_channel\_is\_entertainment} & 0.039901 & 0.074077 & 0.056989\\
+3 & \texttt{data\_channel\_is\_lifestyle} & 0.034827 & 0.071116 & 0.052972\\
+4 & \texttt{data\_channel\_is\_bus} & 0.037686 & 0.066890 & 0.052288\\
+5 & \texttt{average\_token\_length} & 0.032948 & 0.063960 & 0.048454\\
+6 & \texttt{weekday\_is\_saturday} & 0.029964 & 0.058627 & 0.044296\\
+7 & \texttt{num\_imgs} & 0.028663 & 0.051241 & 0.039952\\
+8 & \texttt{data\_channel\_is\_tech} & 0.028027 & 0.050132 & 0.039079\\
+9 & \texttt{min\_positive\_polarity} & 0.026830 & 0.048540 & 0.037685\\
+10 & \texttt{num\_videos} & 0.029288 & 0.038711 & 0.033999\\
+11 & \texttt{weekday\_is\_sunday} & 0.021490 & 0.048496 & 0.034993\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En esta comparación, \texttt{data\_channel\_is\_socmed}
+registra la mayor divergencia integrada (0.078763), seguida
+por \texttt{data\_channel\_is\_entertainment} (0.056989)
+y \texttt{data\_channel\_is\_lifestyle} (0.052972).
+Esto indica que sus perfiles normalizados de dependencia
+cambian más entre los grupos comparados. No significa,
+por sí solo, que sean las variables con mayor efecto causal
+ni las que mejor predicen \textit{shares}.
+
+La tabla presenta las once variables mejor posicionadas según
+la divergencia Jensen--Shannon integrada. Este ranking es un
+criterio de comparación complementario y no reemplaza ni
+modifica por sí solo la lista final de once variables obtenida
+mediante la integración informativa y topológica que se
+presenta más adelante. El orden debe interpretarse junto con
+los resultados de sensibilidad y la estructura de los grafos.
+
+\imagen{ranking_extremos_IMN.png}
+{Ranking de variables según diferencias de suma de IMN.}
+{fig:rankingimn}
+
+\imagen{ranking_extremos_JS.png}
+{Ranking de variables según divergencia Jensen--Shannon.}
+{fig:rankingjs}
+
+
+\subsection{Comparación de extremos: 50\% frente a 25\%}
+
+El gráfico de dispersión representa, para cada variable,
+la diferencia con signo entre las sumas de IMN de los
+escenarios. El eje horizontal corresponde a:
+
+\begin{equation}
+X_i=S_i(B2C)-S_i(W2C)
+\end{equation}
+
+El eje vertical corresponde a:
+
+\begin{equation}
+Y_i=S_i(B4C)-S_i(W4C)
+\end{equation}
+
+Cada punto representa una variable predictora, no
+un artículo. Un punto a la derecha indica que la suma
+IMN de B2C supera a la de W2C; uno a la izquierda
+indica lo contrario. En el eje vertical se interpreta
+de forma equivalente para B4C y W4C.
+
+Los puntos alejados del origen muestran diferencias
+de mayor magnitud. Los puntos próximos al origen
+muestran diferencias pequeñas. Los cuadrantes permiten
+observar si la dirección de la diferencia coincide
+o cambia entre la comparación del 50\% y la del 25\%.
+
+Este gráfico utiliza diferencias con signo para mostrar
+dirección y magnitud. En cambio, el ranking utiliza
+valores absolutos:
+
+\begin{equation}
+D_{50,i}=|X_i|,\qquad D_{25,i}=|Y_i|
+\end{equation}
+
+Por ello, ambos análisis son complementarios: el
+gráfico muestra la dirección de los cambios y el
+ranking ordena su magnitud sin considerar el signo.
+
+\subsection{Ejemplo práctico ilustrativo de Jensen--Shannon}
+
+Para interpretar el procedimiento se considera la
+variable \textit{num\_imgs}, que representa la cantidad
+de imágenes de un artículo. Se supone, únicamente
+con fines didácticos, que su perfil de dependencia
+se construye a partir de tres variables:
+\textit{num\_videos}, \textit{num\_hrefs} y
+\textit{average\_token\_length}.
+
+Para B2C se plantea el perfil:
+
+\begin{equation}
+P=(0.50,\;0.30,\;0.20)
+\end{equation}
+
+Para W2C se plantea:
+
+\begin{equation}
+Q=(0.10,\;0.20,\;0.70)
+\end{equation}
+
+Cada vector suma uno y representa una distribución
+normalizada de dependencias. Primero se calcula
+la distribución promedio:
+
+\begin{equation}
+M=\frac{P+Q}{2}=(0.30,\;0.25,\;0.45)
+\end{equation}
+
+La divergencia de Kullback--Leibler se define como:
+
+\begin{equation}
+KL(P\parallel M)=
+\sum_k P_k\log_2\left(\frac{P_k}{M_k}\right)
+\end{equation}
+
+Para los vectores ilustrativos:
+
+\begin{align}
+KL(P\parallel M)&\approx 0.2134\\
+KL(Q\parallel M)&\approx 0.2233
+\end{align}
+
+Por tanto:
+
+\begin{align}
+JS(P,Q)
+&=\frac{1}{2}(0.2134)+\frac{1}{2}(0.2233)\\
+&\approx 0.2184\ \text{bits}
+\end{align}
+
+El resultado indica que los dos perfiles ilustrativos
+presentan diferencias. Si la divergencia fuera cero,
+los perfiles serían idénticos. Cuanto mayor sea el
+valor, mayor será la diferencia entre las distribuciones.
+
+\textbf{Aclaración:} los vectores y el resultado
+0.2184 bits son simulados para explicar el cálculo.
+No corresponden a una medición real de
+\textit{num\_imgs} en OnlineNewsPopularity.
+
+\subsection{Aporte de Jensen--Shannon a la reducción de dimensiones}
+
+La suma de IMN y Jensen--Shannon aportan perspectivas
+complementarias. La suma de IMN resume la intensidad
+total de las dependencias de una variable con las demás.
+Jensen--Shannon compara cómo se distribuye ese perfil
+de dependencias entre escenarios.
+
+Dos variables pueden presentar sumas de IMN parecidas,
+pero distribuir sus dependencias de forma diferente.
+Una variable puede concentrar su perfil en unas pocas
+relaciones en B2C y mostrar un patrón distinto en W2C.
+Jensen--Shannon cuantifica ese cambio de distribución,
+que no queda descrito únicamente por la suma total.
+
+En este proyecto, para cada una de las 58 variables,
+se excluyó la diagonal de su fila en la matriz IMN
+y se normalizaron los valores restantes para formar
+un perfil. Luego se compararon los perfiles B2C frente
+a W2C y B4C frente a W4C. El promedio de ambas
+divergencias se utilizó como puntuación:
+
+\begin{equation}
+JS_i=\frac{JS_{50,i}+JS_{25,i}}{2}
+\end{equation}
+
+Esta puntuación aporta un criterio adicional al ranking:
+prioriza variables cuyo patrón de dependencias cambia
+entre los escenarios de mayor y menor popularidad.
+No demuestra causalidad ni garantiza por sí sola una
+mayor capacidad predictiva de \textit{shares}; mide
+variación estructural del perfil de dependencia.
+
+Posteriormente, esta información se integró con los
+rankings informativos y las medidas topológicas de los
+MST. Así, Jensen--Shannon complementa la intensidad
+de dependencia medida por IMN con la variación en
+la distribución de las relaciones.
+
+\subsection{Integración de información y topología}
+
+La selección integrada combina dos componentes:
+
+\begin{enumerate}
+    \item Componente informativo: integra las posiciones
+    normalizadas de los rankings de diferencias de IMN
+    y Jensen--Shannon.
+    \item Componente topológico: considera la sensibilidad
+    de grado, betweenness y closeness entre los cuatro
+    escenarios.
+\end{enumerate}
+
+El puntaje integrado utilizado fue:
+
+\begin{equation}
+P_i=0.5I_i+0.5T_i
+\end{equation}
+
+Donde:
+
+\begin{itemize}
+    \item $I_i$: puntaje informativo normalizado.
+    \item $T_i$: puntaje topológico normalizado.
+    \item $P_i$: puntaje integrado de la variable.
+\end{itemize}
+
+El ranking se ordenó de mayor a menor puntaje
+para identificar las variables con mayor prioridad
+de selección.
+
+\imagen{seleccion_11_variables_IMN_MST.png}
+{Ranking integrado de selección de variables mediante IMN y MST.}
+{fig:seleccion}
+
+\imagen{comparacion_sensibilidad_IMN_MST.png}
+{Comparación de la sensibilidad topológica de las variables.}
+{fig:sensibilidad}
+
+\subsection{Variables seleccionadas}
+
+Como resultado del ranking integrado preliminar
+se identificaron las siguientes once variables:
+
+\begin{table}[H]
+\centering
+\caption{Variables seleccionadas preliminarmente}
+\begin{tabular}{cl}
+\toprule
+\textbf{N.º} & \textbf{Variable}\\
+\midrule
+1 & data\_channel\_is\_world\\
+2 & global\_rate\_positive\_words\\
+3 & LDA\_02\\
+4 & data\_channel\_is\_bus\\
+5 & data\_channel\_is\_entertainment\\
+6 & data\_channel\_is\_socmed\\
+7 & data\_channel\_is\_tech\\
+8 & num\_imgs\\
+9 & LDA\_00\\
+10 & num\_hrefs\\
+11 & global\_subjectivity\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La selección integra información estadística y
+características topológicas de los MST.
+
+Es importante señalar que el puntaje utilizado
+es un criterio de ordenamiento y no representa
+una probabilidad de relevancia.
+
+\section{Fase 6: Validación mediante Machine Learning}
+
+Para evaluar el conjunto de variables seleccionadas
+se eligió el algoritmo Decision Tree Regressor.
+
+Este algoritmo construye una estructura de decisiones
+que divide recursivamente los datos según las
+características predictoras.
+
+La variable que se busca predecir es \textit{shares}.
+
+\subsection{División de los datos}
+
+En el experimento preliminar se utilizó una división
+de 80\% para entrenamiento y 20\% para prueba.
+
+\begin{table}[H]
+\centering
+\caption{Distribución de los datos}
+\begin{tabular}{lc}
+\toprule
+\textbf{Conjunto} & \textbf{Registros}\\
+\midrule
+Entrenamiento & 31\,715\\
+Prueba & 7\,929\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Métricas de evaluación}
+
+Se utilizaron las siguientes métricas:
+
+\textbf{Error absoluto medio (MAE):}
+
+\begin{equation}
+MAE=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat{y}_i|
+\end{equation}
+
+\textbf{Raíz del error cuadrático medio (RMSE):}
+
+\begin{equation}
+RMSE=
+\sqrt{
+\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2
+}
+\end{equation}
+
+\textbf{Coeficiente de determinación:}
+
+\begin{equation}
+R^2=
+1-
+\frac{\sum_{i=1}^{n}(y_i-\hat{y}_i)^2}
+{\sum_{i=1}^{n}(y_i-\bar{y})^2}
+\end{equation}
+
+Donde $y_i$ representa el valor real,
+$\hat{y}_i$ el valor predicho y $\bar{y}$
+la media de los valores reales.
+
+% ==================================================
+% CAPÍTULO 4: RESULTADOS
+% ==================================================
+
+\chapter{Resultados y análisis}
+
+\section{Resultados de la preparación de datos}
+
+La preparación permitió trabajar con 39\,644
+registros y 58 variables predictoras.
+
+No se identificaron valores nulos ni filas
+duplicadas durante la revisión inicial.
+
+La variable objetivo presentó una distribución
+asimétrica hacia la derecha, con una media
+de 3395.38 compartidos y una mediana de 1400.
+
+\begin{table}[H]
+\centering
+\caption{Estadísticas descriptivas de shares}
+\begin{tabular}{lr}
+\toprule
+\textbf{Estadístico} & \textbf{Valor}\\
+\midrule
+Cantidad & 39\,644\\
+Media & 3395.38\\
+Desviación estándar & 11626.95\\
+Mínimo & 1\\
+Primer cuartil & 946\\
+Mediana & 1400\\
+Tercer cuartil & 2800\\
+Máximo & 843300\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Resultados de la información mutua}
+
+Los promedios fuera de la diagonal de las matrices
+IMN fueron cercanos entre los cuatro escenarios.
+
+Los valores obtenidos fueron 0.019851 para B2C,
+0.019917 para W2C, 0.020796 para B4C y 0.020844
+para W4C.
+
+Estos resultados representan promedios globales
+de dependencia entre pares de variables y no
+permiten, por sí solos, establecer qué variable
+es más relevante para predecir la variable objetivo.
+
+\section{Resultados de los grafos y MST}
+
+Cada escenario produjo un grafo completo de
+58 nodos y 1653 aristas.
+
+A partir de cada grafo se obtuvo un MST de
+58 nodos y 57 aristas.
+
+La coincidencia entre Prim y Kruskal fue del
+100\% en los conjuntos de aristas de los cuatro
+escenarios analizados.
+
+Por tanto, la comparación entre escenarios
+debe centrarse en los cambios de estructura
+entre B2C, W2C, B4C y W4C, y no en considerar
+los resultados de Prim y Kruskal como dos
+evidencias independientes de sensibilidad.
+
+\section{Resultados de sensibilidad}
+
+El análisis topológico identificó cambios en
+la posición estructural de distintas variables.
+
+Entre las variables que presentaron variaciones
+en las medidas analizadas se encuentran:
+
+\begin{itemize}
+    \item is\_weekend.
+    \item weekday\_is\_wednesday.
+    \item data\_channel\_is\_world.
+    \item num\_imgs.
+    \item global\_rate\_positive\_words.
+    \item rate\_positive\_words.
+\end{itemize}
+
+Estas variaciones permiten observar que la
+estructura de las relaciones entre variables
+no permanece completamente inalterada entre
+los escenarios de popularidad.
+
+\section{Resultados de la selección}
+
+El procedimiento integrado permitió obtener
+un ranking de variables que combina información
+mutua y sensibilidad topológica.
+
+Las once variables seleccionadas se presentan
+en la Tabla correspondiente de la Fase 5.
+
+La selección constituye una reducción de
+58 variables predictoras a un subconjunto
+de once características.
+
+\section{Resultados del modelo de regresión}
+
+Los experimentos preliminares compararon
+un modelo de referencia DummyRegressor
+con árboles de decisión entrenados utilizando
+58 y 11 variables, respectivamente.
+
+\begin{table}[H]
+\centering
+\caption{Resultados preliminares de regresión}
+\small
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Modelo} & \textbf{MAE} & \textbf{RMSE} & \textbf{$R^2$}\\
+\midrule
+Dummy - media
+& 3168.1372 & 10985.4017 & -0.000060\\
+
+Árbol - 58 variables
+& 3035.9884 & 10976.1571 & 0.001623\\
+
+Árbol - 11 variables
+& 3129.6682 & 11055.3211 & -0.012831\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interpretación}
+
+El árbol entrenado con 58 variables obtuvo
+un MAE de 3035.9884, un RMSE de 10976.1571
+y un coeficiente de determinación de 0.001623.
+
+En comparación con el modelo de referencia,
+presentó una mejora pequeña en las tres
+métricas reportadas.
+
+Por otro lado, el modelo con once variables
+obtuvo un MAE de 3129.6682, un RMSE de
+11055.3211 y un $R^2$ de -0.012831.
+
+Esto indica que, en la configuración preliminar,
+la reducción a once variables no mejoró el
+rendimiento global del modelo en todas las métricas.
+
+Un valor negativo de $R^2$ significa que el
+modelo obtuvo un desempeño inferior al predictor
+de referencia basado en la media de los valores
+reales del conjunto de evaluación.
+
+\subsection{Limitación metodológica y validación definitiva}
+
+En los experimentos preliminares, la selección
+de variables se realizó antes de la división
+entre entrenamiento y prueba.
+
+Esto puede introducir fuga de información,
+porque el conjunto de prueba interviene
+indirectamente en la selección de características.
+
+Por ello, los resultados anteriores deben
+considerarse preliminares y no como una
+evaluación definitiva del procedimiento.
+
+Para la validación final se debe:
+
+\begin{enumerate}
+    \item Dividir primero los datos en entrenamiento
+    y prueba.
+
+    \item Realizar la discretización y el cálculo
+    de IMN utilizando únicamente los datos
+    de entrenamiento.
+
+    \item Construir los grafos y los MST
+    exclusivamente con el conjunto de entrenamiento.
+
+    \item Seleccionar las variables sin consultar
+    los valores del conjunto de prueba.
+
+    \item Entrenar el Decision Tree Regressor
+    utilizando las variables seleccionadas.
+
+    \item Evaluar una sola vez el modelo con
+    el conjunto de prueba reservado.
+\end{enumerate}
+
+Los resultados definitivos deberán reemplazar
+los resultados preliminares cuando se ejecute
+este procedimiento.
+
+% ==================================================
+% CAPÍTULO 5: CONCLUSIONES
+% ==================================================
+
+\chapter{Conclusiones}
+
+\begin{enumerate}
+
+\item Se preparó el conjunto de datos
+Online News Popularity, compuesto por
+39\,644 registros y 58 variables predictoras,
+utilizando \textit{shares} como variable objetivo
+numérica.
+
+\item La partición de las observaciones permitió
+construir cuatro escenarios de análisis:
+B2C, W2C, B4C y W4C, representando los extremos
+de mayor y menor popularidad.
+
+\item La Información Mutua Normalizada permitió
+cuantificar las dependencias entre pares de
+variables y generar matrices de 58 por 58
+para cada escenario.
+
+\item La transformación de las matrices IMN
+en grafos ponderados permitió representar
+las relaciones entre variables mediante
+nodos y aristas con pesos derivados de
+la dependencia informativa.
+
+\item Los algoritmos de Prim y Kruskal
+produjeron los mismos conjuntos de aristas
+en los escenarios analizados, obteniéndose
+árboles de expansión mínima con 57 aristas
+cada uno.
+
+\item La combinación de diferencias de IMN,
+divergencia Jensen--Shannon y medidas
+topológicas permitió construir un ranking
+integrado para seleccionar once variables
+predictoras.
+
+\item La evaluación preliminar del
+Decision Tree Regressor mostró una capacidad
+predictiva limitada. El modelo con once
+variables no superó al modelo de referencia
+en todas las métricas, por lo que no se
+puede afirmar que la reducción mejoró
+el rendimiento predictivo.
+
+\item Finalmente, se identificó la necesidad
+de repetir la selección de variables dentro
+del conjunto de entrenamiento para evitar
+fuga de información y obtener una evaluación
+definitiva metodológicamente válida.
+
+\end{enumerate}
+
+% ==================================================
+% REFERENCIAS
+% ==================================================
+
+\begin{thebibliography}{99}
+
+\bibitem{uci}
+Fernandes, K., Vinagre, C., \& Cortez, P.
+(2015).
+A proactive intelligent decision support system
+for predicting the popularity of online news.
+En \textit{Proceedings of the 17th Portuguese
+Conference on Artificial Intelligence}.
+
+\bibitem{dataset}
+UCI Machine Learning Repository.
+(2015).
+Online News Popularity Data Set.
+\url{https://archive.ics.uci.edu/dataset/332/online+news+popularity}
+
+\bibitem{scipy}
+Virtanen, P., Gommers, R., Oliphant, T. E., Haberland,
+M., Reddy, T., Cournapeau, D., et al.
+(2020).
+SciPy 1.0: Fundamental algorithms for scientific computing in Python.
+\textit{Nature Methods}, 17, 261--272.
+\url{https://doi.org/10.1038/s41592-019-0686-2}
+
+\bibitem{cover}
+Cover, T. M., \& Thomas, J. A.
+(2006).
+\textit{Elements of Information Theory}.
+2nd ed. Wiley.
+
+\bibitem{jensen}
+Lin, J.
+(1991).
+Divergence measures based on the Shannon entropy.
+\textit{IEEE Transactions on Information Theory},
+37(1), 145--151.
+
+\bibitem{prim}
+Prim, R. C.
+(1957).
+Shortest connection networks and some
+generalizations.
+\textit{Bell System Technical Journal},
+36(6), 1389--1401.
+
+\bibitem{kruskal}
+Kruskal, J. B.
+(1956).
+On the shortest spanning subtree of a graph
+and the traveling salesman problem.
+\textit{Proceedings of the American Mathematical
+Society}, 7(1), 48--50.
+
+\bibitem{pedregosa}
+Pedregosa, F., Varoquaux, G., Gramfort, A.,
+Michel, V., Thirion, B., Grisel, O., et al.
+(2011).
+Scikit-learn: Machine Learning in Python.
+\textit{Journal of Machine Learning Research},
+12, 2825--2830.
+
+\bibitem{networkx}
+Hagberg, A. A., Schult, D. A., \& Swart, P. J.
+(2008).
+Exploring network structure, dynamics, and function
+using NetworkX.
+In \textit{Proceedings of the 7th Python in Science
+Conference}, 11--15.
+
+\end{thebibliography}
+
+% ==================================================
+% ANEXO
+% ==================================================
+
+\appendix
+
+\chapter{Estructura del proyecto}
+
+El desarrollo computacional se organizó mediante
+la siguiente estructura de carpetas:
+
+\begin{lstlisting}
+REDUCCION_DIMENSIONES/
+|
+|-- data/
+|   |-- raw/
+|   |-- processed/
+|
+|-- src/
+|   |-- fase1_preparacion/
+|   |-- fase2_informacion_mutua/
+|   |-- fase3_grafos/
+|   |-- fase4_mst/
+|   |-- fase5_seleccion/
+|   |-- fase6_machine_learning/
+|   |-- visualizaciones/
+|
+|-- resultados/
+|   |-- tablas/
+|   |-- matrices/
+|   |-- grafos/
+|   |-- arboles_mst/
+|   |-- metricas/
+|   |-- diapositivas/
+|
+|-- informes/
+|-- presentacion.html
+\end{lstlisting}
+
+\end{document}

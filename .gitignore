@@ -1,0 +1,32 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.vscode/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Archivos temporales de LaTeX
+*.aux
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.fls
+*.fdb_latexmk
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Entornos virtuales y configuraciones privadas
+venv/
+.venv/
+.env
+.env.*

@@ -1,0 +1,295 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d2" for="edge" attr.name="weight" attr.type="double" />
+  <key id="d1" for="edge" attr.name="imn" attr.type="double" />
+  <key id="d0" for="graph" attr.name="nombre" attr.type="string" />
+  <graph edgedefault="undirected">
+    <node id="n_tokens_title" />
+    <node id="n_tokens_content" />
+    <node id="n_unique_tokens" />
+    <node id="n_non_stop_words" />
+    <node id="n_non_stop_unique_tokens" />
+    <node id="num_hrefs" />
+    <node id="num_self_hrefs" />
+    <node id="num_imgs" />
+    <node id="num_videos" />
+    <node id="average_token_length" />
+    <node id="num_keywords" />
+    <node id="data_channel_is_lifestyle" />
+    <node id="data_channel_is_entertainment" />
+    <node id="data_channel_is_bus" />
+    <node id="data_channel_is_socmed" />
+    <node id="data_channel_is_tech" />
+    <node id="data_channel_is_world" />
+    <node id="kw_min_min" />
+    <node id="kw_max_min" />
+    <node id="kw_avg_min" />
+    <node id="kw_min_max" />
+    <node id="kw_max_max" />
+    <node id="kw_avg_max" />
+    <node id="kw_min_avg" />
+    <node id="kw_max_avg" />
+    <node id="kw_avg_avg" />
+    <node id="self_reference_min_shares" />
+    <node id="self_reference_max_shares" />
+    <node id="self_reference_avg_sharess" />
+    <node id="weekday_is_monday" />
+    <node id="weekday_is_tuesday" />
+    <node id="weekday_is_wednesday" />
+    <node id="weekday_is_thursday" />
+    <node id="weekday_is_friday" />
+    <node id="weekday_is_saturday" />
+    <node id="weekday_is_sunday" />
+    <node id="is_weekend" />
+    <node id="LDA_00" />
+    <node id="LDA_01" />
+    <node id="LDA_02" />
+    <node id="LDA_03" />
+    <node id="LDA_04" />
+    <node id="global_subjectivity" />
+    <node id="global_sentiment_polarity" />
+    <node id="global_rate_positive_words" />
+    <node id="global_rate_negative_words" />
+    <node id="rate_positive_words" />
+    <node id="rate_negative_words" />
+    <node id="avg_positive_polarity" />
+    <node id="min_positive_polarity" />
+    <node id="max_positive_polarity" />
+    <node id="avg_negative_polarity" />
+    <node id="min_negative_polarity" />
+    <node id="max_negative_polarity" />
+    <node id="title_subjectivity" />
+    <node id="title_sentiment_polarity" />
+    <node id="abs_title_subjectivity" />
+    <node id="abs_title_sentiment_polarity" />
+    <edge source="n_tokens_title" target="kw_max_max">
+      <data key="d1">0.012712821479044047</data>
+      <data key="d2">0.9872871785209559</data>
+    </edge>
+    <edge source="n_tokens_content" target="n_unique_tokens">
+      <data key="d1">0.30550868966891814</data>
+      <data key="d2">0.6944913103310819</data>
+    </edge>
+    <edge source="n_tokens_content" target="n_non_stop_words">
+      <data key="d1">0.7283792370238046</data>
+      <data key="d2">0.2716207629761954</data>
+    </edge>
+    <edge source="n_tokens_content" target="max_negative_polarity">
+      <data key="d1">0.09083699433205922</data>
+      <data key="d2">0.9091630056679407</data>
+    </edge>
+    <edge source="n_tokens_content" target="min_positive_polarity">
+      <data key="d1">0.07196606569664275</data>
+      <data key="d2">0.9280339343033572</data>
+    </edge>
+    <edge source="n_unique_tokens" target="n_non_stop_unique_tokens">
+      <data key="d1">0.3173848489212679</data>
+      <data key="d2">0.6826151510787322</data>
+    </edge>
+    <edge source="n_non_stop_words" target="num_hrefs">
+      <data key="d1">0.0890934686885085</data>
+      <data key="d2">0.9109065313114915</data>
+    </edge>
+    <edge source="n_non_stop_unique_tokens" target="num_imgs">
+      <data key="d1">0.06235805969600666</data>
+      <data key="d2">0.9376419403039933</data>
+    </edge>
+    <edge source="num_hrefs" target="num_self_hrefs">
+      <data key="d1">0.10327842774712973</data>
+      <data key="d2">0.8967215722528703</data>
+    </edge>
+    <edge source="num_hrefs" target="average_token_length">
+      <data key="d1">0.030638804436512738</data>
+      <data key="d2">0.9693611955634872</data>
+    </edge>
+    <edge source="num_self_hrefs" target="self_reference_min_shares">
+      <data key="d1">0.10538004466571062</data>
+      <data key="d2">0.8946199553342894</data>
+    </edge>
+    <edge source="num_imgs" target="kw_max_max">
+      <data key="d1">0.04637819287296282</data>
+      <data key="d2">0.9536218071270371</data>
+    </edge>
+    <edge source="num_videos" target="LDA_03">
+      <data key="d1">0.02334950570859775</data>
+      <data key="d2">0.9766504942914023</data>
+    </edge>
+    <edge source="num_keywords" target="LDA_03">
+      <data key="d1">0.3777444919265602</data>
+      <data key="d2">0.6222555080734398</data>
+    </edge>
+    <edge source="num_keywords" target="LDA_01">
+      <data key="d1">0.5391963529463891</data>
+      <data key="d2">0.4608036470536109</data>
+    </edge>
+    <edge source="num_keywords" target="LDA_00">
+      <data key="d1">0.43772908450268877</data>
+      <data key="d2">0.5622709154973112</data>
+    </edge>
+    <edge source="num_keywords" target="LDA_02">
+      <data key="d1">0.408047297627346</data>
+      <data key="d2">0.5919527023726541</data>
+    </edge>
+    <edge source="num_keywords" target="LDA_04">
+      <data key="d1">0.3666132222722625</data>
+      <data key="d2">0.6333867777277375</data>
+    </edge>
+    <edge source="num_keywords" target="is_weekend">
+      <data key="d1">0.005138237989474084</data>
+      <data key="d2">0.9948617620105259</data>
+    </edge>
+    <edge source="data_channel_is_lifestyle" target="data_channel_is_tech">
+      <data key="d1">0.04587296510915617</data>
+      <data key="d2">0.9541270348908438</data>
+    </edge>
+    <edge source="data_channel_is_entertainment" target="LDA_01">
+      <data key="d1">0.12846646070914267</data>
+      <data key="d2">0.8715335392908573</data>
+    </edge>
+    <edge source="data_channel_is_bus" target="LDA_00">
+      <data key="d1">0.2509862772031809</data>
+      <data key="d2">0.7490137227968191</data>
+    </edge>
+    <edge source="data_channel_is_socmed" target="LDA_00">
+      <data key="d1">0.06176798487631398</data>
+      <data key="d2">0.938232015123686</data>
+    </edge>
+    <edge source="data_channel_is_tech" target="LDA_04">
+      <data key="d1">0.2795461115927654</data>
+      <data key="d2">0.7204538884072347</data>
+    </edge>
+    <edge source="data_channel_is_world" target="LDA_02">
+      <data key="d1">0.2690800208941246</data>
+      <data key="d2">0.7309199791058754</data>
+    </edge>
+    <edge source="kw_min_min" target="kw_avg_max">
+      <data key="d1">0.23595160979805938</data>
+      <data key="d2">0.7640483902019406</data>
+    </edge>
+    <edge source="kw_min_min" target="kw_max_max">
+      <data key="d1">0.6069513083207633</data>
+      <data key="d2">0.39304869167923673</data>
+    </edge>
+    <edge source="kw_min_min" target="kw_avg_min">
+      <data key="d1">0.12819815302767637</data>
+      <data key="d2">0.8718018469723237</data>
+    </edge>
+    <edge source="kw_max_min" target="kw_avg_min">
+      <data key="d1">0.28184726012161754</data>
+      <data key="d2">0.7181527398783825</data>
+    </edge>
+    <edge source="kw_min_max" target="kw_min_avg">
+      <data key="d1">0.4974661484798584</data>
+      <data key="d2">0.5025338515201416</data>
+    </edge>
+    <edge source="kw_avg_max" target="kw_avg_avg">
+      <data key="d1">0.07768227214042334</data>
+      <data key="d2">0.9223177278595767</data>
+    </edge>
+    <edge source="kw_min_avg" target="kw_avg_avg">
+      <data key="d1">0.1426022680181033</data>
+      <data key="d2">0.8573977319818967</data>
+    </edge>
+    <edge source="kw_max_avg" target="kw_avg_avg">
+      <data key="d1">0.23746741163985186</data>
+      <data key="d2">0.7625325883601481</data>
+    </edge>
+    <edge source="kw_avg_avg" target="LDA_03">
+      <data key="d1">0.07963586921365119</data>
+      <data key="d2">0.9203641307863488</data>
+    </edge>
+    <edge source="self_reference_min_shares" target="self_reference_avg_sharess">
+      <data key="d1">0.38981592856975383</data>
+      <data key="d2">0.6101840714302462</data>
+    </edge>
+    <edge source="self_reference_max_shares" target="self_reference_avg_sharess">
+      <data key="d1">0.6119600211259574</data>
+      <data key="d2">0.3880399788740426</data>
+    </edge>
+    <edge source="weekday_is_monday" target="is_weekend">
+      <data key="d1">0.07604064544353152</data>
+      <data key="d2">0.9239593545564685</data>
+    </edge>
+    <edge source="weekday_is_tuesday" target="is_weekend">
+      <data key="d1">0.08013765936975213</data>
+      <data key="d2">0.9198623406302479</data>
+    </edge>
+    <edge source="weekday_is_wednesday" target="is_weekend">
+      <data key="d1">0.07980971379541393</data>
+      <data key="d2">0.9201902862045861</data>
+    </edge>
+    <edge source="weekday_is_thursday" target="is_weekend">
+      <data key="d1">0.08089069790049343</data>
+      <data key="d2">0.9191093020995066</data>
+    </edge>
+    <edge source="weekday_is_friday" target="is_weekend">
+      <data key="d1">0.07081944491274211</data>
+      <data key="d2">0.9291805550872578</data>
+    </edge>
+    <edge source="weekday_is_saturday" target="is_weekend">
+      <data key="d1">0.46637613321805826</data>
+      <data key="d2">0.5336238667819417</data>
+    </edge>
+    <edge source="weekday_is_sunday" target="is_weekend">
+      <data key="d1">0.47746036820258786</data>
+      <data key="d2">0.5225396317974121</data>
+    </edge>
+    <edge source="global_subjectivity" target="avg_positive_polarity">
+      <data key="d1">0.07252631583916999</data>
+      <data key="d2">0.92747368416083</data>
+    </edge>
+    <edge source="global_sentiment_polarity" target="rate_positive_words">
+      <data key="d1">0.22703123075501747</data>
+      <data key="d2">0.7729687692449825</data>
+    </edge>
+    <edge source="global_sentiment_polarity" target="avg_positive_polarity">
+      <data key="d1">0.08513626558834302</data>
+      <data key="d2">0.914863734411657</data>
+    </edge>
+    <edge source="global_sentiment_polarity" target="title_sentiment_polarity">
+      <data key="d1">0.016648568145304576</data>
+      <data key="d2">0.9833514318546954</data>
+    </edge>
+    <edge source="global_rate_positive_words" target="rate_positive_words">
+      <data key="d1">0.10640290253467377</data>
+      <data key="d2">0.8935970974653262</data>
+    </edge>
+    <edge source="global_rate_negative_words" target="min_negative_polarity">
+      <data key="d1">0.11414857727664018</data>
+      <data key="d2">0.8858514227233598</data>
+    </edge>
+    <edge source="global_rate_negative_words" target="rate_negative_words">
+      <data key="d1">0.28471211118168344</data>
+      <data key="d2">0.7152878888183165</data>
+    </edge>
+    <edge source="rate_positive_words" target="rate_negative_words">
+      <data key="d1">0.7667195397524943</data>
+      <data key="d2">0.2332804602475057</data>
+    </edge>
+    <edge source="avg_positive_polarity" target="max_positive_polarity">
+      <data key="d1">0.11960264156411837</data>
+      <data key="d2">0.8803973584358816</data>
+    </edge>
+    <edge source="avg_negative_polarity" target="max_negative_polarity">
+      <data key="d1">0.10147643629372696</data>
+      <data key="d2">0.8985235637062731</data>
+    </edge>
+    <edge source="avg_negative_polarity" target="min_negative_polarity">
+      <data key="d1">0.27668402821486116</data>
+      <data key="d2">0.7233159717851388</data>
+    </edge>
+    <edge source="title_subjectivity" target="abs_title_sentiment_polarity">
+      <data key="d1">0.3304717949341931</data>
+      <data key="d2">0.6695282050658069</data>
+    </edge>
+    <edge source="title_subjectivity" target="abs_title_subjectivity">
+      <data key="d1">0.6638794204768705</data>
+      <data key="d2">0.33612057952312946</data>
+    </edge>
+    <edge source="title_sentiment_polarity" target="abs_title_sentiment_polarity">
+      <data key="d1">0.6558130536896064</data>
+      <data key="d2">0.3441869463103936</data>
+    </edge>
+    <data key="d0">B2C</data>
+  </graph>
+</graphml>

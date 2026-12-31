@@ -1,0 +1,5 @@
+﻿Modelo,MAE,RMSE,R2,Mejores_parametros
+58 variables - Original,3035.98842425182,10976.157093027126,0.0016226654899167414,"{'max_depth': 3, 'min_samples_leaf': 10, 'min_samples_split': 2}"
+11 variables integradas - Original,3129.668249670547,11055.32107661641,-0.012830579401398534,"{'max_depth': 5, 'min_samples_leaf': 10, 'min_samples_split': 2}"
+58 variables - Log,2359.0917824110566,11009.292065753558,-0.004414263184922884,"{'max_depth': 5, 'min_samples_leaf': 10, 'min_samples_split': 2}"
+11 variables integradas - Log,2387.5995732926176,11048.03757311941,-0.01149646617922051,"{'max_depth': 7, 'min_samples_leaf': 20, 'min_samples_split': 2}"
